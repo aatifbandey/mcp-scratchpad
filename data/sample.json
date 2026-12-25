@@ -30,5 +30,13 @@
         "name": "chap_4_2"
       }
     ]
+  },
+  {
+    "name": "book5",
+    "chapters": [
+      {
+        "name": "chap_5_2"
+      }
+    ]
   }
 ]

@@ -5,7 +5,8 @@ import { readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { z } from "zod"
 
-const SAMPLE_JSON_PATH = join(import.meta.dirname, "data", "sample.json");
+// Works from both src/ (dev) and dist/ (build): data/ sits at the project root.
+const SAMPLE_JSON_PATH = join(import.meta.dirname, "..", "data", "sample.json");
 
 const server = new McpServer({
   name: "file-editor",
