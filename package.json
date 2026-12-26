@@ -6,7 +6,9 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
+    "start:client": "node dist/mcp-client.js",
     "inspect": "pnpx @modelcontextprotocol/inspector pnpx tsx src/index.ts",
+    "inspect:resources": "pnpx @modelcontextprotocol/inspector pnpx tsx src/mcp-resources.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -22,6 +24,7 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
+    "@modelcontextprotocol/client": "^2.6.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
     "dotenv": "^18.0.10",
     "zod": "^4.6.7"

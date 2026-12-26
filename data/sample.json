@@ -38,5 +38,29 @@
         "name": "chap_5_2"
       }
     ]
+  },
+  {
+    "name": "book6",
+    "chapters": [
+      {
+        "name": "chap_4_1"
+      }
+    ]
+  },
+  {
+    "name": "book7",
+    "chapters": [
+      {
+        "name": "chap_7_1"
+      }
+    ]
+  },
+  {
+    "name": "book8",
+    "chapters": [
+      {
+        "name": "chap_8_1"
+      }
+    ]
   }
 ]

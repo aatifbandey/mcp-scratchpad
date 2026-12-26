@@ -1,8 +1,12 @@
 # mcp-scratchpad
 
-A small MCP (Model Context Protocol) server called `file-editor` that lets an MCP client such as Claude Desktop read and append to a JSON file.
+A small MCP (Model Context Protocol) project with three parts:
 
-## Tools
+- **`file-editor` server** (`src/index.ts`): tools that read and append to a JSON file. Use this one with Claude Desktop.
+- **`docs-server`** (`src/mcp-resources.ts`): exposes the project README as a resource (`docs://guide`).
+- **Test client** (`src/mcp-client.ts`): a script that starts the tools server, calls its tools, and prints the results.
+
+## Tools (file-editor server)
 
 | Tool   | Input                              | What it does                                                                 |
 | ------ | ---------------------------------- | ---------------------------------------------------------------------------- |
@@ -10,6 +14,12 @@ A small MCP (Model Context Protocol) server called `file-editor` that lets an MC
 | `edit` | `content` (string, JSON text)      | Appends to the array in `data/sample.json`. An object is added as one item; an array adds all its items. |
 
 Edits are serialized, so concurrent calls don't overwrite each other. Invalid JSON, or a data file that isn't an array, returns an error and leaves the file unchanged.
+
+## Resources (docs-server)
+
+| URI          | Name    | What it returns                          |
+| ------------ | ------- | ---------------------------------------- |
+| `docs://guide` | `guide` | The project `README.md` as `text/markdown`. |
 
 ## Setup
 
@@ -20,7 +30,7 @@ pnpm install
 pnpm build
 ```
 
-`pnpm build` compiles `src/index.ts` to `dist/index.js`. Run it again after any change to `src/`.
+`pnpm build` compiles everything in `src/` to `dist/`. Run it again after any change to `src/`, because the scripts and Claude Desktop run the compiled files in `dist/`.
 
 ## Use with Claude Desktop
 
@@ -47,6 +57,29 @@ pnpm build
 
 Each `edit` call asks for approval in Claude Desktop by default. Approving it writes to `data/sample.json` in this project.
 
+## Test the tools with the client
+
+The client starts the tools server itself, so you don't need Desktop or Inspector.
+
+```bash
+pnpm build
+pnpm start:client                                   # prints the file contents only
+pnpm start:client '{"name":"book7","chapters":[]}'  # appends the book, then prints the file
+```
+
+The JSON argument is optional. Each run with an argument appends again, so use a new name each time.
+
+## Try the tools and resources with Inspector
+
+MCP Inspector is a browser UI for calling tools and reading resources by hand.
+
+```bash
+pnpm inspect            # tools server (src/index.ts)
+pnpm inspect:resources  # resources server (src/mcp-resources.ts)
+```
+
+Open the URL Inspector prints, click Connect, then use the Tools tab (for `read` and `edit`) or the Resources tab (for `docs://guide`).
+
 ## Data file
 
 Tools work on `data/sample.json` at the project root. The file must be a JSON array of objects, for example:
@@ -57,12 +90,14 @@ Tools work on `data/sample.json` at the project root. The file must be a JSON ar
 ]
 ```
 
-## Development
+## Scripts
 
-| Script            | What it does                                                         |
-| ----------------- | -------------------------------------------------------------------- |
-| `pnpm build`      | Compile TypeScript to `dist/`.                                       |
-| `pnpm start`      | Run the compiled server over stdio (it waits for an MCP client; no output is expected). |
-| `pnpm inspect`    | Open MCP Inspector in the browser to try the tools by hand.          |
+| Script                  | What it does                                                                                  |
+| ----------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm build`            | Compile TypeScript from `src/` to `dist/`.                                                    |
+| `pnpm start`            | Run the compiled tools server over stdio. It waits for an MCP client, so no output is expected. |
+| `pnpm start:client`     | Run the test client, optionally with a JSON book to append.                                   |
+| `pnpm inspect`          | Open MCP Inspector for the tools server.                                                      |
+| `pnpm inspect:resources`| Open MCP Inspector for the resources server.                                                  |
 
-Running the server directly in a terminal shows nothing, because it speaks MCP over stdin/stdout and waits for a client.
+Running a server directly in a terminal shows nothing, because it speaks MCP over stdin/stdout and waits for a client.
